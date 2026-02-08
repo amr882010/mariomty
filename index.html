@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مريومة ❤️</title>
+<style>
+body{
+    font-family: Arial;
+    text-align: center;
+    background:#111;
+    color:white;
+    transition: background 1s ease;
+    margin:0;
+    padding:0;
+    overflow-x: hidden;
+}
+.page{
+    display:none;
+    padding:40px 10px;
+    box-sizing: border-box;
+}
+input,button{
+    padding:10px;
+    font-size:18px;
+    margin:10px;
+}
+button{
+    cursor:pointer;
+    transition: all 0.3s ease;
+}
+button#nextBtn{
+    background:#ff2d55;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:15px 30px;
+    font-size:20px;
+    animation: pulseBtn 2s infinite alternate;
+}
+@keyframes pulseBtn{
+    0%{transform: scale(1);}
+    50%{transform: scale(1.1);}
+    100%{transform: scale(1);}
+}
+
+/* الموسيقى */
+.music-container{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    opacity:0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+.song{
+    width:200px;
+    max-width:45vw;
+    cursor:pointer;
+    transition:0.3s;
+    position: relative;
+    opacity:0;
+    transform: translateY(30px);
+}
+.song img{
+    width:100%;
+    border-radius:15px;
+    border:3px solid transparent;
+    transition: all 0.3s ease;
+}
+.song:hover img,
+.song.active img{
+    transform: scale(1.05);
+    border-color:#ff2d55;
+    box-shadow:0 0 20px #ff6f91, 0 0 40px #ff2d55, 0 0 60px #ff6f91;
+}
+.song p{
+    margin-top:8px;
+    font-size:16px;
+}
+
+/* العداد الرومانسي */
+.counter-box{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    opacity:0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+.counter-box.show{
+    opacity:1;
+    transform: translateY(0);
+}
+.counter-box div{
+    background:#222;
+    border:2px solid #ff2d55;
+    border-radius:10px;
+    padding:15px 10px;
+    min-width:70px;
+    animation: glow 2s infinite alternate;
+}
+.counter-box div span{
+    font-size:28px;
+    display:block;
+    color:#ff6f91;
+    transition: color 0.5s ease;
+}
+.counter-box div p{
+    margin:5px 0 0 0;
+    font-size:14px;
+    color:#ff2d55;
+}
+.counter-text{
+    margin-top:15px;
+    font-size:16px;
+    color:#ff6f91;
+    opacity:0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+}
+.counter-text.glow{
+    text-shadow: 0 0 3px #ff6f91, 0 0 6px #ff2d55, 0 0 10px #ff6f91;
+}
+@keyframes glow{
+    0%{box-shadow: 0 0 5px #ff2d55;}
+    50%{box-shadow: 0 0 15px #ff6f91;}
+    100%{box-shadow: 0 0 5px #ff2d55;}
+}
+
+/* خلفية متدرجة */
+.music-background{
+    background: linear-gradient(45deg,#331133,#113355,#553311,#ff6f91,#ff2d55);
+    background-size: 400% 400%;
+}
+
+/* صفحة الرسالة */
+.message-page{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    padding:20px;
+    box-sizing:border-box;
+}
+
+/* كارت الرسالة */
+.message-card{
+    background:#fff;
+    max-width:420px;
+    width:100%;
+    border-radius:20px;
+    padding:25px 20px 30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeUp 1.2s ease;
+}
+
+/* نص الرسالة */
+.message-text{
+    direction: rtl;
+    text-align: right;
+    font-size:17px;
+    line-height:1.9;
+    color:#ff69b4;
+    white-space: pre-line;
+    font-family: "Arial", "Tahoma", sans-serif;
+    text-shadow: 0 0 3px #ffb6c1;
+}
+
+/* قلب */
+.heart{
+    margin-top:15px;
+    font-size:26px;
+    color:#ff2d55;
+    animation: pulseHeart 1.5s infinite alternate;
+    text-align:center;
+}
+
+/* قلوب متساقطة */
+.falling-heart{
+    position:absolute;
+    font-size:20px;
+    color:#ff6f91;
+    animation: fall 4s linear infinite;
+    opacity:0.8;
+}
+@keyframes fall{
+    0%{transform: translateY(-50px);}
+    100%{transform: translateY(100vh);}
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+@keyframes pulseHeart{
+    from{transform:scale(1);}
+    to{transform:scale(1.2);}
+}
+
+@media screen and (max-width:600px){
+    .song p{font-size:14px;}
+    .counter-box div span{font-size:22px;}
+    .counter-box div p{font-size:12px;}
+    button#nextBtn{font-size:18px;padding:12px 25px;}
+    .message-text{font-size:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- قلوب متساقطة -->
+<div id="hearts"></div>
+
+<!-- 1 صفحة الباسورد -->
+<div id="password" class="page">
+    <h1>🔒 ادخل الباسورد</h1>
+    <input type="password" id="pass">
+    <br>
+    <button onclick="checkPass()">دخول</button>
+</div>
+
+<!-- 2 صفحة بحبك -->
+<div id="love" class="page">
+    <h1>❤️ بحبك ❤️</h1>
+    <button onclick="goTo('music')">التالي</button>
+</div>
+
+<!-- 3 صفحة الموسيقى + العداد -->
+<div id="music" class="page music-background">
+    <h1>🎵 اختار أغنية</h1>
+    <div class="music-container">
+        <div class="song" data-color="#331133" onclick="playSong(this,'songs/song1.mp3')">
+            <img src="images/img1.jpg">
+            <p>الأغنية الأولى</p>
+        </div>
+        <div class="song" data-color="#113355" onclick="playSong(this,'songs/song2.mp3')">
+            <img src="images/img2.jpg">
+            <p>الأغنية الثانية</p>
+        </div>
+        <div class="song" data-color="#553311" onclick="playSong(this,'songs/song3.mp3')">
+            <img src="images/img3.jpg">
+            <p>الأغنية الثالثة</p>
+        </div>
+    </div>
+    <br>
+    <audio id="player" controls></audio>
+    <audio id="clickSound" src="songs/song1.mp3"></audio>
+
+    <!-- العداد الرومانسي -->
+    <div class="counter-box">
+        <div>
+            <span id="days">0</span>
+            <p>يوم</p>
+        </div>
+        <div>
+            <span id="hours">0</span>
+            <p>ساعة</p>
+        </div>
+        <div>
+            <span id="minutes">0</span>
+            <p>دقيقة</p>
+        </div>
+        <div>
+            <span id="seconds">0</span>
+            <p>ثانية</p>
+        </div>
+    </div>
+    <div class="counter-text">سوا من يوم 18/10/2025 لحد دلوقتي ❤️</div>
+    <br>
+    <button id="nextBtn" onclick="goTo('next')">التالي</button>
+</div>
+
+<!-- 4 صفحة الرسالة -->
+<div id="next" class="page message-page">
+  <div class="message-card">
+    <div id="typedText" class="message-text"></div>
+    <div class="heart">❤</div>
+  </div>
+  <audio id="bgMusic" loop></audio>
+</div>
+
+<script>
+let correctPass = "882010";
+let lastSong = "";
+
+function show(id){
+    document.querySelectorAll('.page').forEach(p=>p.style.display="none");
+    let page = document.getElementById(id);
+    page.style.display = "block";
+
+    if(id === "music"){
+        let songs = document.querySelectorAll(".song");
+        songs.forEach((s,i)=>{
+            setTimeout(()=>{
+                s.style.opacity="1";
+                s.style.transform="translateY(0)";
+            }, i*300);
+        });
+        setTimeout(()=>{
+            document.querySelector(".counter-box").classList.add("show");
+            document.querySelector(".counter-text").classList.add("show","glow");
+        }, songs.length*300 + 100);
+    }
+
+    if(id === "next"){
+        document.getElementById("bgMusic").src = lastSong;
+        document.getElementById("bgMusic").play();
+        setTimeout(typeWriter, 500);
+        animateBackground();
+    }
+}
+
+function checkPass(){
+    if(document.getElementById("pass").value === correctPass){
+        show("love");
+    }else{
+        alert("الباسورد غلط");
+    }
+}
+
+function goTo(id){
+    show(id);
+}
+
+function playSong(element, src){
+    let player = document.getElementById("player");
+    document.querySelectorAll(".song").forEach(s=>s.classList.remove("active"));
+    element.classList.add("active");
+    document.body.style.background = element.getAttribute("data-color");
+    player.src = src;
+    player.play();
+    lastSong = src;
+}
+
+// العداد
+function updateCounter(){
+    let startDate = new Date(2025,9,18); // 18/10/2025
+    let now = new Date();
+    let diff = now - startDate;
+    let days = Math.floor(diff / (1000*60*60*24));
+    let hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    let minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    let seconds = Math.floor((diff % (1000*60)) / 1000);
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+setInterval(updateCounter,1000);
+
+// الرسالة حرف حرف
+const message = `
+مريومتي
+انا عامل الويب دا
+عشان اقولك اني بحبك
+و كل سنه و انتي طيبه ي قلبي
+و ان شاء الله كل سنه معايا
+لحد ما نخلف و نحكي و لي ريتاج بنتنا
+و تكوني حلالي و في بيتي
+و وقتها هحس فعلا ب الامان و الراحه و اني م عايز حاجه تاني من الدنيا
+و لحد اللحظه دي انا هعمل كل اللي هقدر عليه
+و هفضل احاول و اعمل كل حاجه عشان اوصل لي اللحظه دي
+عشان انتي هدفي الوحيد
+و الحاجه الوحيده اللي عايزها من الدنيا
+و م عايز غيرك ي مريومتي
+و عايز تبقي متأكده اني هفضل احبك مهما يحصل
+و حتي لو م ليا انا غصب عني هحبك
+و يا اما هحبك انتي يا اما م هحب خالص
+انتي بس والله ي مريومتي
+حتي لو حواليا مين
+م هيشغلني غيرك
+انتي و عيونك اللي بتسحر
+اللي بتوديني كل مره لي عالم تاني
+انتي و بس
+انتي و ضحكتك اللي زي الخيال
+الضحكه اللي مهما اكون شايل و زعلان بنسي كل همومي
+الضحكه اللي بتوقعني كل مره
+انتي و كل حاجه فيكي
+انتي مثاليه ي مريومتي ❤
+`;
+
+let i = 0;
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("typedText").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 35);
+    }
+}
+
+// حركة الخلفية صفحة الرسالة
+let angle = 0;
+function animateBackground(){
+    const page = document.getElementById("next");
+    angle += 0.2;
+    page.style.background = `linear-gradient(${angle}deg, #ffdde1, #ee9ca7, #ffb6c1, #ff7f7f)`;
+    requestAnimationFrame(animateBackground);
+}
+
+// قلوب متساقطة
+function createHearts(){
+    const heartsContainer = document.getElementById("hearts");
+    for(let i=0;i<20;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("falling-heart");
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.animationDelay = (Math.random()*5) + "s";
+        heartsContainer.appendChild(heart);
+    }
+}
+createHearts();
+
+show("password");
+</script>
+</body>
+</html>
